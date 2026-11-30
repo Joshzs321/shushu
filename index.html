@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pages.css">
 <link rel="stylesheet" href="css/extra.css">
+<link rel="stylesheet" href="css/kanban.css">
 </head>
 <body>
 
@@ -158,6 +159,26 @@
     </div>
   </section>
 
+  <!-- 看板：我们的计划 -->
+  <section class="page page-kanban" id="p-kanban" data-title="看板" aria-labelledby="h-kanban">
+    <header class="page-head">
+      <h2 id="h-kanban">我们的计划，一步一步来</h2>
+      <p class="sub">拖动卡片到不同的列，点击 + 新增，✎ 编辑，× 删除</p>
+    </header>
+    <div class="kanban-board" id="kanbanBoard"></div>
+    <p class="kanban-summary" id="kanbanSummary" role="status"></p>
+    <div class="kanban-form" id="kanbanForm" hidden role="dialog" aria-labelledby="kanbanFormTitle">
+      <h3 id="kanbanFormTitle"></h3>
+      <label class="kanban-field">标题<input type="text" id="kanbanFormCardTitle" placeholder="写点什么…"></label>
+      <label class="kanban-field">备注<textarea id="kanbanFormCardText" rows="2" placeholder="可选"></textarea></label>
+      <label class="kanban-field">颜色<input type="color" id="kanbanFormColor" value="#d9482b"></label>
+      <div class="kanban-form-actions">
+        <button type="button" class="btn-paper" id="kanbanFormSave">保存</button>
+        <button type="button" class="btn-paper" id="kanbanFormCancel">取消</button>
+      </div>
+    </div>
+  </section>
+
   <!-- 唱片机：换一张唱片（文字由 js/vinyl.js 按 config.music 填入） -->
   <section class="page page-vinyl" id="p-vinyl" data-title="唱片机" aria-labelledby="h-vinyl">
     <button type="button" class="deck" id="deck">
@@ -220,10 +241,12 @@
 <script src="js/logic.js"></script>
 <script src="js/game-core.js"></script>
 <script src="js/board-core.js"></script>
+<script src="js/kanban-core.js"></script>
 <script src="js/app.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/game.js"></script>
 <script src="js/board.js"></script>
+<script src="js/kanban.js"></script>
 <script src="js/vinyl.js"></script>
 <script src="js/finale.js"></script>
 </body>
