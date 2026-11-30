@@ -15,7 +15,7 @@ window.ANNIV_CONFIG = {
   anniversaryDate: '2026-11-19',  // 纪念的那一天：封面天数算到这天为止。删掉这一行则按“今天”算
 
   // 不想要的页面写在这里。
-  // 可选：p-film 胶卷  p-board 大富翁  p-table 小餐桌  p-hands 门票  p-game 小游戏  p-vinyl 唱片机  p-finale 合照
+  // 可选：p-film 胶卷  p-board 大富翁  p-table 小餐桌  p-hands 门票  p-game 小游戏  p-kanban 看板  p-vinyl 唱片机  p-finale 合照
   hidePages: [],
 
   // 背景音乐（默认关闭）。要用的话：把 mp3 放进 audio 文件夹，再去掉下面每行开头的 //
@@ -67,6 +67,25 @@ window.ANNIV_CONFIG = {
     { icon: '🧋', name: '奶茶无限续杯' },
     { icon: '💳', name: '工资卡' },
   ],
+
+  // 看板 · 我们的计划
+  // columns: 列定义，不写默认三列（待办 / 进行中 / 已完成）
+  // cards: 卡片，column 填列的 id，color 用 hex 色值
+  kanban: {
+    columns: [
+      { id: 'todo', name: '待办' },
+      { id: 'doing', name: '进行中' },
+      { id: 'done', name: '已完成' },
+    ],
+    cards: [
+      { column: 'done', title: '第一次约会', text: '星星人拼豆，看到你的第一眼就下定了决心', color: '#f3b9bd' },
+      { column: 'done', title: '在一起啦', text: '你教我的：我能做你的男朋友吗', color: '#f3b9bd' },
+      { column: 'doing', title: '一起养女鹅', text: '说好了滴，三姐化妆，二姐月嫂', color: '#ffd23f' },
+      { column: 'doing', title: '一起出国啦', text: '护照办好了，就差出发', color: '#7c9a7e' },
+      { column: 'todo', title: '再也不分开', text: '不准离开我', color: '#d9482b' },
+      { column: 'todo', title: '一起去看演唱会', text: '以后要多一张门票', color: '#6eaaff' },
+    ],
+  },
 
   // 结尾 · 写在合照旁边的话，一行一段 —— 这是草稿，最好换成自己的话
   letter: [
